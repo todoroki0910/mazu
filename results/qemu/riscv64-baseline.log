@@ -1,0 +1,178 @@
+  DISKIMG build/disk.img
+=== Mazu SMP check (4 harts) ===
+=== Mazu self-check ===
+-- semihost selftests --
+=== Mazu self-test (semihosting) ===
+  [001/120] starting selftests
+
+OpenSBI v1.5.1
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 4
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : semihosting
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 357 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 101 KB
+Firmware Heap Offset      : 0x4f000
+Firmware Heap Size        : 41 KB (total), 2 KB (reserved), 11 KB (used), 27 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*,1*,2*,3*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region02          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region03          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region04          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+  [002/120] selftests running:   [047/352] quantum_rotation_fairness............... 
+  [003/120] selftests running:   [056/352] sched_wake_before_yield................. 
+  [008/120] stalled on:   [056/352] sched_wake_before_yield.................  (waiting...)
+  [009/120] selftests running:   [105/352] mutex_priority_inheritance.............. 
+  [010/120] selftests running:   [113/352] condvar_wait_survives_preemption........ 
+  [011/120] selftests running:   [120/352] sem_wait_reblocks....................... 
+  [012/120] selftests running:   [165/352] proc_vma_check_concurrent............... 
+  [013/120] selftests running:   [299/352] pipe_close_wakes_blocked_reader......... 
+PASS
+-- pre-boot checks --
+Archive test passed successfully!
+-- booting kernel (SLIRP) --
+Waiting for kernel (up to 30 probes)...
+  [01/30] kernel not ready yet (qemu pid=18577)
+
+OpenSBI v1.5.1
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 4
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : semihosting
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 357 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 101 KB
+Firmware Heap Offset      : 0x4f000
+Firmware Heap Size        : 41 KB (total), 2 KB (reserved), 11 KB (used), 27 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*,1*,2*,3*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region02          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region03          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region04          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+  [02/30] kernel not ready yet (qemu pid=18577)
+Kernel ready (pid 18577)
+-- KTRACE replay verification (early snapshot) --
+-- running integration tests --
+Test static files                            [ [32mOK[0m ]  0.17s
+Test error handling                          [ [32mOK[0m ]  0.20s
+Test negative HTTP                           [ [32mOK[0m ]  0.57s
+Test WebSocket negative                      [ [32mOK[0m ]  0.74s
+Test ETag / conditional GET                  [ [32mOK[0m ]  0.12s
+Test stats endpoint                          [ [32mOK[0m ]  0.20s
+Test keep-alive                              [ [32mOK[0m ]  1.15s
+Test API /api/stats                          [ [32mOK[0m ]  0.12s
+Test SMP coverage                            [ [32mOK[0m ]  0.13s
+Test API /api/tcp                            [ [32mOK[0m ]  0.08s
+Test API /api/arp                            [ [32mOK[0m ]  0.07s
+Test API /api/fs                             [ [32mOK[0m ]  0.47s
+Test API /api/klog                           [ [32mOK[0m ]  0.12s
+Test telemetry schema                        [ [32mOK[0m ]  0.34s
+Test SSE test endpoint                       [ [32mOK[0m ]  0.07s
+Test web UI                                  [ [32mOK[0m ]  1.27s
+Test shell session create                    [ [32mOK[0m ]  0.62s
+Test shell commands                          [ [32mOK[0m ]  0.51s
+Test spawn /bin/hello                        [ [32mOK[0m ]  1.07s
+Test 4 live processes during network I/O     [ [32mOK[0m ] 16.63s
+Test ps command                              [ [32mOK[0m ]  0.07s
+Test kill command                            [ [32mOK[0m ]  1.13s
+Test echo command                            [ [32mOK[0m ]  0.06s
+Test uptime command                          [ [32mOK[0m ]  0.06s
+Test VFS ls /                                [ [32mOK[0m ]  0.05s
+Test writable /tmp                           [ [32mOK[0m ]  2.74s
+Test disk filesystem                         [ [32mOK[0m ]  1.49s
+Test ping command                            [ [32mOK[0m ]  1.60s
+Test nslookup command                        [ [32mOK[0m ]  0.62s
+Test shell auth                              [ [32mOK[0m ]  0.12s
+Test shell poll                              [ [32mOK[0m ]  0.07s
+Test archive roundtrip                       [ [32mOK[0m ]  0.03s
+
+[32m142 passed[0m, 0 failed (out of 142)
